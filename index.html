@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Converter Pro — Convert Videos & Images</title>
+  <meta name="description"
+    content="Premium media converter with AI-powered watermark removal, quality enhancement, and batch processing. Convert between WebP, MP4, AVI, MOV, PNG, JPG and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/src/css/styles.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#logo-grad)" />
+            <path d="M8 10L14 7L20 10V18L14 21L8 18V10Z" stroke="white" stroke-width="1.5" fill="none" />
+            <circle cx="14" cy="14" r="3" fill="white" opacity="0.8" />
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="28" y2="28">
+                <stop stop-color="#a855f7" />
+                <stop offset="1" stop-color="#7c3aed" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">MediaPro</span>
+          <span class="logo-edition">Premium Edition</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="convert">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12l8-8 8 8M4 12l8 8 8-8" />
+          </svg>
+          <span>Convert</span>
+        </a>
+        <a href="#" class="nav-item" data-view="batch">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Batch Convert</span>
+        </a>
+        <a href="#" class="nav-item" data-view="smart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M12 2a7 7 0 017 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 01-2 2h-4a2 2 0 01-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 017-7z" />
+            <line x1="10" y1="22" x2="14" y2="22" />
+          </svg>
+          <span>Smart Tools</span>
+          <span class="nav-badge">AI</span>
+        </a>
+        <a href="#" class="nav-item" data-view="history">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span>History</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item" data-view="settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">Convert</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="status-indicator" id="backend-status">
+            <span class="status-dot offline"></span>
+            <span class="status-text">Backend Offline</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div class="views-container">
+
+        <!-- ============ CONVERT VIEW ============ -->
+        <section class="view active" id="view-convert">
+          <div class="convert-layout">
+            <div class="convert-main">
+              <!-- Upload Zone -->
+              <div class="upload-zone" id="upload-zone">
+                <div class="upload-icon">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <h3>Drop your files here</h3>
+                <p>Supports MP4, MOV, WEBM, PNG, JPG, WebP and more. Max 2GB.</p>
+                <button class="btn btn-outline" id="browse-btn">Browse Local Files</button>
+                <input type="file" id="file-input" multiple accept="video/*,image/*" hidden />
+              </div>
+
+              <!-- File Preview (hidden by default) -->
+              <div class="file-preview hidden" id="file-preview">
+                <div class="preview-header">
+                  <div class="preview-info">
+                    <span class="file-icon">📄</span>
+                    <div>
+                      <h4 id="preview-filename">filename.mp4</h4>
+                      <p id="preview-details">MP4 • 12.5 MB • 1920x1080</p>
+                    </div>
+                  </div>
+                  <button class="btn btn-icon" id="clear-file" title="Remove file">✕</button>
+                </div>
+              </div>
+
+              <!-- Format Selectors -->
+              <div class="format-selectors">
+                <div class="format-group">
+                  <label>CONVERT FROM</label>
+                  <div class="format-select">
+                    <span class="format-icon">✦</span>
+                    <select id="format-from">
+                      <option value="auto">Auto Detect</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="format-arrow">→</div>
+                <div class="format-group">
+                  <label>CONVERT TO</label>
+                  <div class="format-select">
+                    <span class="format-icon">🎞</span>
+                    <select id="format-to">
+                      <optgroup label="Video">
+                        <option value="mp4">MP4 (Video)</option>
+                        <option value="webm">WebM (Video)</option>
+                        <option value="avi">AVI (Video)</option>
+                        <option value="mov">MOV (Video)</option>
+                        <option value="gif">GIF (Animated)</option>
+                      </optgroup>
+                      <optgroup label="Image">
+                        <option value="webp" selected>WebP (Image)</option>
+                        <option value="png">PNG (Image)</option>
+                        <option value="jpg">JPG (Image)</option>
+                        <option value="bmp">BMP (Image)</option>
+                        <option value="tiff">TIFF (Image)</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Convert Button -->
+              <button class="btn btn-primary btn-lg" id="convert-btn" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 16 12 12 8 16" />
+                  <line x1="12" y1="12" x2="12" y2="21" />
+                  <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3" />
+                </svg>
+                Convert Now
+              </button>
+
+              <!-- Convert + Remove Watermark combo -->
+              <button class="btn btn-accent btn-lg hidden" id="convert-wm-btn" disabled
+                style="margin-top: 0.5rem; background: linear-gradient(135deg, var(--accent), #e74c3c); border: none;">
+                🧹 Convert & Remove Watermark
+              </button>
+
+              <!-- Progress (hidden by default) -->
+              <div class="progress-section hidden" id="progress-section">
+                <div class="progress-bar-container">
+                  <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Converting... 0%</p>
+              </div>
+            </div>
+
+            <!-- Export Settings Sidebar -->
+            <div class="export-settings glass-card">
+              <h3>⚙ Export Settings</h3>
+              <div class="setting-group">
+                <label>Quality</label>
+                <div class="quality-slider">
+                  <input type="range" id="quality" min="1" max="100" value="85" />
+                  <div class="quality-labels">
+                    <span>Smallest</span>
+                    <span class="quality-value" id="quality-value">85%</span>
+                    <span>Best</span>
+                  </div>
+                </div>
+              </div>
+              <div class="setting-group">
+                <label>Resolution</label>
+                <select id="resolution" class="setting-select">
+                  <option value="original">Original</option>
+                  <option value="3840">4K (3840×2160)</option>
+                  <option value="1920">1080p (1920×1080)</option>
+                  <option value="1280">720p (1280×720)</option>
+                  <option value="854">480p (854×480)</option>
+                </select>
+              </div>
+              <div class="setting-group">
+                <label>Frame Rate</label>
+                <div class="fps-options">
+                  <button class="fps-btn" data-fps="24">24 FPS</button>
+                  <button class="fps-btn active" data-fps="30">30 FPS</button>
+                  <button class="fps-btn" data-fps="60">60 FPS</button>
+                </div>
+              </div>
+              <div class="setting-group">
+                <label>Preserve Metadata</label>
+                <label class="toggle">
+                  <input type="checkbox" id="preserve-meta" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <hr style="border-color: rgba(255,255,255,0.08); margin: 1rem 0;" />
+
+              <h4
+                style="margin-bottom: 0.75rem; color: var(--accent); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                🧹 Watermark Removal</h4>
+              <div class="setting-group">
+                <label>Enable Watermark Removal</label>
+                <label class="toggle">
+                  <input type="checkbox" id="local-wm-enable" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div id="local-wm-options" class="hidden">
+                <div class="setting-group">
+                  <label>Removal Method</label>
+                  <div class="method-options">
+                    <button class="method-btn active" data-local-method="inpaint">AI Inpainting</button>
+                    <button class="method-btn" data-local-method="blur">Blur</button>
+                    <button class="method-btn" data-local-method="crop">Crop</button>
+                  </div>
+                </div>
+                <div class="setting-group">
+                  <label>Watermark Region</label>
+                  <select id="local-wm-region" class="setting-select">
+                    <option value="all" selected>All Regions (Moving WM)</option>
+                    <option value="bottom-right">Bottom Right</option>
+                    <option value="bottom-left">Bottom Left</option>
+                    <option value="top-right">Top Right</option>
+                    <option value="top-left">Top Left</option>
+                    <option value="center">Center</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary btn-sm" id="local-remove-wm-btn" disabled
+                  style="width: 100%; margin-top: 0.5rem;">
+                  🧹 Remove Watermark
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ BATCH CONVERT VIEW ============ -->
+        <section class="view" id="view-batch">
+          <div class="batch-header">
+            <div>
+              <h2>Batch Convert</h2>
+              <p>Bulk process your media assets with GPU acceleration.</p>
+            </div>
+            <div class="batch-actions">
+              <div class="format-group compact">
+                <label>DEFAULT FORMAT</label>
+                <select id="batch-format" class="setting-select">
+                  <option value="webp">WebP</option>
+                  <option value="mp4">MP4</option>
+                  <option value="png">PNG</option>
+                  <option value="jpg">JPG</option>
+                  <option value="gif">GIF</option>
+                  <option value="avi">AVI</option>
+                  <option value="mov">MOV</option>
+                  <option value="webm">WebM</option>
+                </select>
+              </div>
+              <button class="btn btn-outline" id="batch-add-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add More Files
+              </button>
+              <input type="file" id="batch-file-input" multiple accept="video/*,image/*" hidden />
+            </div>
+          </div>
+
+          <div class="batch-table glass-card" id="batch-table">
+            <div class="batch-table-header">
+              <span>Filename</span>
+              <span>Format</span>
+              <span>Target</span>
+              <span>Size</span>
+              <span>Status</span>
+              <span>Progress</span>
+              <span>Actions</span>
+            </div>
+            <div class="batch-table-body" id="batch-list">
+              <div class="batch-empty">
+                <p>No files added yet. Click "Add More Files" or drag files here.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="batch-footer">
+            <div class="batch-stats">
+              <div class="stat"><span class="stat-label">Total Files</span><span class="stat-value"
+                  id="stat-total">0</span></div>
+              <div class="stat"><span class="stat-label">Completed</span><span class="stat-value completed"
+                  id="stat-completed">0</span></div>
+              <div class="stat"><span class="stat-label">Converting</span><span class="stat-value converting"
+                  id="stat-converting">0</span></div>
+              <div class="stat"><span class="stat-label">Pending</span><span class="stat-value"
+                  id="stat-pending">0</span></div>
+            </div>
+            <button class="btn btn-primary" id="batch-convert-btn" disabled>
+              ⚡ Convert All Remaining
+            </button>
+          </div>
+        </section>
+
+        <!-- ============ SMART VIDEO TOOLS VIEW ============ -->
+        <section class="view" id="view-smart">
+          <div class="smart-header">
+            <h2>Smart Video Tools</h2>
+            <span class="ai-badge">🧠 AI-Powered</span>
+          </div>
+
+          <!-- Pipeline Visualization -->
+          <div class="pipeline glass-card">
+            <div class="pipeline-step active" data-step="url">
+              <div class="step-icon">🔗</div>
+              <span>URL Input</span>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step" data-step="download">
+              <div class="step-icon">⬇</div>
+              <span>Download</span>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step" data-step="detect">
+              <div class="step-icon">🔍</div>
+              <span>Detect WM</span>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step" data-step="remove">
+              <div class="step-icon">🧹</div>
+              <span>Remove WM</span>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step" data-step="enhance">
+              <div class="step-icon">✨</div>
+              <span>Enhance</span>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step" data-step="export">
+              <div class="step-icon">📦</div>
+              <span>Export</span>
+            </div>
+          </div>
+
+          <div class="smart-cards">
+            <!-- Card 1: URL Downloader -->
+            <div class="smart-card glass-card">
+              <h3>🔗 URL Video Downloader</h3>
+              <p class="card-desc">Paste any video URL to download and process</p>
+              <div class="url-input-group">
+                <input type="url" id="video-url" placeholder="Paste video URL (YouTube, Vimeo, TikTok, etc.)"
+                  class="url-input" />
+                <button class="btn btn-primary" id="fetch-video-btn">Fetch</button>
+              </div>
+              <div class="video-info hidden" id="video-info">
+                <div class="video-thumb" id="video-thumb"></div>
+                <div class="video-meta">
+                  <h4 id="video-title">Video Title</h4>
+                  <div class="video-stats">
+                    <span id="video-platform">🌐 Platform</span>
+                    <span id="video-duration">⏱ 0:00</span>
+                    <span id="video-resolution">📐 0x0</span>
+                    <span id="video-filesize">📦 0 MB</span>
+                    <span id="video-formats">🎞 0 formats</span>
+                  </div>
+                </div>
+              </div>
+              <div class="format-group compact" style="margin-top: 1rem;">
+                <label>OUTPUT FORMAT</label>
+                <select id="smart-format" class="setting-select">
+                  <option value="mp4">MP4</option>
+                  <option value="webm">WebM</option>
+                  <option value="webp">WebP</option>
+                  <option value="avi">AVI</option>
+                  <option value="mov">MOV</option>
+                  <option value="gif">GIF</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Card 2: Watermark Detector -->
+            <div class="smart-card glass-card">
+              <h3>🔍 Watermark Detector & Remover</h3>
+              <p class="card-desc">AI-powered watermark detection and removal</p>
+              <div class="watermark-status" id="wm-status">
+                <div class="scan-indicator">
+                  <div class="scan-ring"></div>
+                  <span>Ready to scan</span>
+                </div>
+              </div>
+              <div class="wm-controls">
+                <div class="setting-group">
+                  <label>Auto-remove watermarks</label>
+                  <label class="toggle">
+                    <input type="checkbox" id="auto-remove-wm" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-group">
+                  <label>Removal Method</label>
+                  <div class="method-options">
+                    <button class="method-btn active" data-method="inpaint">AI Inpainting</button>
+                    <button class="method-btn" data-method="blur">Blur</button>
+                    <button class="method-btn" data-method="crop">Crop</button>
+                  </div>
+                </div>
+                <div class="confidence-bar hidden" id="confidence-bar">
+                  <label>Detection Confidence</label>
+                  <div class="confidence-track">
+                    <div class="confidence-fill" id="confidence-fill"></div>
+                    <span class="confidence-value" id="confidence-value">0%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="wm-disclaimer">
+                ⚠️ Only use on content you own or have permission to edit.
+              </div>
+            </div>
+
+            <!-- Card 3: Quality Enhancer -->
+            <div class="smart-card glass-card">
+              <h3>✨ Quality Enhancer</h3>
+              <p class="card-desc">AI upscaling and video enhancement</p>
+              <div class="enhance-controls">
+                <div class="setting-group">
+                  <label>AI Upscaling</label>
+                  <div class="upscale-options">
+                    <button class="upscale-btn" data-scale="1">1x</button>
+                    <button class="upscale-btn active" data-scale="2">2x</button>
+                    <button class="upscale-btn" data-scale="4">4x</button>
+                  </div>
+                </div>
+                <div class="setting-group">
+                  <label>Noise Reduction</label>
+                  <input type="range" id="noise-reduction" min="0" max="100" value="30" class="slider" />
+                </div>
+                <div class="setting-group">
+                  <label>Sharpness</label>
+                  <input type="range" id="sharpness" min="0" max="100" value="50" class="slider" />
+                </div>
+                <div class="setting-group inline">
+                  <label>Color Correction</label>
+                  <label class="toggle">
+                    <input type="checkbox" id="color-correct" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-group inline">
+                  <label>Stabilization</label>
+                  <label class="toggle">
+                    <input type="checkbox" id="stabilize" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Process Button -->
+          <button class="btn btn-primary btn-lg" id="process-smart-btn" disabled>
+            🚀 Process Video
+          </button>
+        </section>
+
+        <!-- ============ HISTORY VIEW ============ -->
+        <section class="view" id="view-history">
+          <div class="history-header">
+            <h2>Conversion History</h2>
+            <button class="btn btn-outline btn-sm" id="clear-history">Clear All</button>
+          </div>
+          <div class="history-list glass-card" id="history-list">
+            <div class="history-empty">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                opacity="0.3">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <p>No conversions yet. Start converting files!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SETTINGS VIEW ============ -->
+        <section class="view" id="view-settings">
+          <h2>Settings</h2>
+          <div class="settings-grid">
+            <div class="settings-card glass-card">
+              <h3>🎯 Backend Connection</h3>
+              <div class="setting-group">
+                <label>API URL</label>
+                <input type="text" id="api-url" value="http://localhost:8000" class="setting-input" />
+              </div>
+              <button class="btn btn-outline" id="test-connection">Test Connection</button>
+            </div>
+            <div class="settings-card glass-card">
+              <h3>📁 Output Settings</h3>
+              <div class="setting-group">
+                <label>Default Output Format</label>
+                <select id="default-format" class="setting-select">
+                  <option value="webp">WebP</option>
+                  <option value="mp4">MP4</option>
+                  <option value="png">PNG</option>
+                </select>
+              </div>
+              <div class="setting-group">
+                <label>Default Quality</label>
+                <input type="range" id="default-quality" min="1" max="100" value="85" class="slider" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

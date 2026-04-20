@@ -1,0 +1,9 @@
+fastapi==0.115.8
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+websockets==14.2
+yt-dlp==2025.1.26
+opencv-python-headless==4.11.0.86
+imageio-ffmpeg==0.5.1
+aiofiles==24.1.0
+curl_cffi>=0.7.0
